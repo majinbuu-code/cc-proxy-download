@@ -1,0 +1,97 @@
+# cc-proxy 下载
+
+<p align="center"><img src="cc-proxy-icon.png" alt="cc-proxy" width="120" /></p>
+
+cc-proxy 让你选定的一个程序只能通过代理上网：它的连接、DNS 查询和通话都从同一个出口出去；出口不通时它直接断网，不会改用你自己的网络。
+
+这里只放编译好的安装包，供试用。
+
+## 下载（macOS）
+
+**[⬇ 下载 cc-proxy macOS 安装包](https://github.com/majinbuu-code/cc-proxy-download/releases/latest/download/cc-proxy-macOS-Installer.pkg)**
+
+- 需要 macOS 13 或更新，Apple 芯片和 Intel 都能装。
+- 安装包已用 Developer ID 签名，并通过了 Apple 公证（notarization）。
+- 版本说明和 SHA-256 校验值见 [最新版本页](https://github.com/majinbuu-code/cc-proxy-download/releases/latest)。
+- 在中国大陆不开代理时，从 GitHub 下载可能很慢或者中断，可以开着代理下载，或者请发给你链接的人直接发文件给你。
+
+核对文件是否完好（可选）：
+
+```bash
+cd ~/Downloads
+shasum -a 256 cc-proxy-macOS-Installer.pkg
+```
+
+把输出和版本页上写的 SHA-256 对比，一致就说明文件没有被改动过。
+
+---
+
+## 1. 安装前确认
+
+- **系统**：macOS 13（Ventura）或更新，Apple 芯片和 Intel 芯片都可以。
+- **Clash Verge Rev**：先安装 [Clash Verge Rev](https://github.com/clash-verge-rev/clash-verge-rev)，打开一次，并准备好能用的订阅或节点。cc-proxy 本身不提供出口。
+- **公司电脑**：如果你的 Mac 由公司统一管理（MDM），或者装了公司 VPN、零信任客户端、终端安全软件，请先问一下 IT 能否安装。这类软件也会接管网络，可能装不上或互相冲突。
+
+## 2. 下载
+
+见本页最上面的下载链接。
+
+## 3. 安装
+
+1. 双击 `.pkg`，按提示一路"继续"，最后输入你的 Mac 登录密码完成安装。
+2. 安装程序会把 **cc-proxy** 放进"应用程序"文件夹，并安装命令行工具 `cc-proxy`。
+3. 安装包已经过 Apple 公证，正常情况下不会出现"无法验证开发者"的提示。如果出现了，说明文件不对，请不要强行打开，直接联系发给你链接的人。
+
+## 4. 第一次打开：批准扩展
+
+cc-proxy 用两个系统扩展来接管流量，第一次打开时要你批准。只需要批准一次。
+
+1. 打开"应用程序"里的 **cc-proxy**。
+2. macOS 会提示有系统扩展被阻止。打开 **系统设置**：
+   - **macOS 15 及更新**：通用 → 登录项与扩展 → 往下找到"网络扩展"，点 ⓘ，打开 **cc-proxy** 的开关。
+   - **macOS 13 / 14**：隐私与安全性 → 往下找到"来自应用程序 cc-proxy 的系统软件已被阻止载入"，点 **允许**。
+3. 回到 cc-proxy，会依次弹出"想要添加代理配置""想要过滤网络内容"之类的系统提示，都点 **允许**。
+4. 第一次使用时，cc-proxy 会请你授权一次 **Clash Verge 的配置文件夹**。cc-proxy 只会修改其中的全局扩展覆写配置和全局扩展脚本，用来添加它自己的专用出口。
+
+## 5. 开始使用
+
+1. 在 **保护** 页点 **保护一个程序**。
+2. 选择要保护的程序，再选择出口：**保持当前出口**，或者 **换一个节点**（可以从订阅里选，也可以直接粘贴 `vless://`、`vmess://`、`trojan://`、`ss://`、`hysteria2://` 链接）。
+3. 按提示 **重启一次 Clash Verge**，让它加载新的出口。cc-proxy 会自己检测到 Clash Verge 恢复，并检查出口。
+4. 页面显示"保护中"就完成了。可以到 **环境检测** 页点 **开始检测**，确认出口 IP、DNS、时区和语言都正常。
+
+**小提示**：
+
+- 受保护的程序在出口不通时会**直接断网**，这是故意的设计，目的是不泄露真实 IP。断网时先检查 Clash Verge 是否在运行、节点是否可用。
+- 设置页可以切换中文 / English，也可以设置登录时自动打开。
+
+## 6. 升级
+
+直接安装新的 `.pkg` 即可，原来的设置会保留。如果系统再次提示批准扩展，按第 4 步操作。
+
+## 7. 卸载
+
+1. 在 cc-proxy 里点 **停止保护**，然后退出 cc-proxy。
+2. 把"应用程序"里的 **cc-proxy** 拖到废纸篓。系统会提示移除它的扩展，输入密码确认。
+3. 删除命令行工具（可选）：
+
+   ```bash
+   sudo rm -f /usr/local/bin/cc-proxy
+   ```
+
+4. Clash Verge 里 cc-proxy 加的专用出口不会影响别的程序。想清理的话，在 cc-proxy 卸载前，到它的 Clash 配置页删除；或者以后在 Clash Verge 的全局扩展覆写配置里手动删除。
+
+## 8. 遇到问题怎么反馈
+
+请把这些信息发给发给你链接的人：
+
+1. cc-proxy 的版本号（设置页或"关于"里能看到），以及你的 macOS 版本；
+2. **环境检测** 页的截图；
+3. **连接** 页的截图（能看到每条连接是走代理、直连还是被拦截）；
+4. 出问题前你做了什么、期望看到什么、实际看到了什么。
+
+截图里可能有你的出口 IP 和访问过的网站，发送前可以自己打码。
+
+---
+
+cc-proxy 基于 Sourav Kalal / InterceptSuite 的开源项目 ProxyBridge（MIT 许可证），版权声明见 [LICENSE](LICENSE)。
