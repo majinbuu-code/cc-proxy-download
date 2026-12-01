@@ -24,7 +24,23 @@ shasum -a 256 cc-proxy-macOS-Installer.pkg
 
 把输出和版本页上写的 SHA-256 对比，一致就说明文件没有被改动过。
 
+## 下载（Windows，测试版）
+
+**[⬇ 下载 cc-proxy Windows 安装包（4.3.0 测试版 1）](https://github.com/majinbuu-code/cc-proxy-download/releases/download/windows-v4.3.0-beta.1/cc-proxy-Setup-4.3.0.exe)**
+
+- 需要 Windows 10 或 11（64 位），安装需要管理员权限。
+- 这是**测试版，还没有代码签名**，运行时会看到 Windows 的安全提示，见下面的 [Windows 版](#windows-版测试版) 一节。
+- 版本说明、测试清单和 SHA-256 校验值见 [版本页](https://github.com/majinbuu-code/cc-proxy-download/releases/tag/windows-v4.3.0-beta.1)。
+
+核对文件是否完好（可选），在 PowerShell 里运行：
+
+```powershell
+Get-FileHash "$env:USERPROFILE\Downloads\cc-proxy-Setup-4.3.0.exe" -Algorithm SHA256
+```
+
 ---
+
+下面第 1–7 节是 **macOS 版**的步骤；Windows 版见 [Windows 版（测试版）](#windows-版测试版)。
 
 ## 1. 安装前确认
 
@@ -81,11 +97,39 @@ cc-proxy 用两个系统扩展来接管流量，第一次打开时要你批准�
 
 4. Clash Verge 里 cc-proxy 加的专用出口不会影响别的程序。想清理的话，在 cc-proxy 卸载前，到它的 Clash 配置页删除；或者以后在 Clash Verge 的全局扩展覆写配置里手动删除。
 
+## Windows 版（测试版）
+
+**安装前确认**
+
+- **系统**：Windows 10 或 11，64 位。
+- **Clash Verge Rev**：和 macOS 一样，先安装 [Clash Verge Rev](https://github.com/clash-verge-rev/clash-verge-rev)，打开一次，并准备好能用的订阅或节点。
+- **公司电脑**：如果电脑由公司统一管理，或者装了公司 VPN、零信任客户端、终端安全软件，请先问一下 IT 能否安装。
+
+**安装**
+
+1. 双击 `cc-proxy-Setup-4.3.0.exe`。
+2. 因为还没有代码签名，Windows 会提示"Windows 已保护你的电脑"：点 **更多信息** → **仍要运行**。
+3. 在"用户帐户控制"里点 **是**，按提示完成安装。
+4. 杀毒软件可能对 cc-proxy 用来接管流量的网络驱动（WinDivert）报警，需要允许，否则无法保护程序。
+
+**开始使用**
+
+1. 从开始菜单打开 **cc-proxy**。
+2. 在 **保护** 页点 **开始设置…**，选择要保护的程序，再选择它的出口节点。
+3. 按提示 **重启一次 Clash Verge**，让它加载新的出口。
+4. 页面显示"保护中"就完成了。可以到 **环境检测** 页点 **开始检测**，确认出口 IP、DNS、时区和语言都正常。
+5. 想在关掉 cc-proxy 窗口后继续保护，到 **设置** 打开"退出 cc-proxy 后继续保护"。
+
+**升级和卸载**
+
+- 升级：直接运行新的安装包，原来的设置会保留。
+- 卸载：在 Windows 的 **设置 → 应用** 里卸载 cc-proxy。卸载时会一并移除它的后台服务和网络驱动，被保护的程序恢复正常上网。
+
 ## 8. 遇到问题怎么反馈
 
 请把这些信息告诉给你链接的人：
 
-1. cc-proxy 的版本号（设置页或"关于"里能看到），以及你的 macOS 版本；
+1. cc-proxy 的版本号（设置页或"关于"里能看到），以及你的 macOS 或 Windows 版本；
 2. **环境检测** 页的截图；
 3. **连接** 页的截图（能看到每条连接是走代理、直连还是被拦截）；
 4. 出问题前你做了什么、期望看到什么、实际看到了什么。
