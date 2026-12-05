@@ -26,11 +26,11 @@ shasum -a 256 cc-proxy-macOS-Installer.pkg
 
 ## 下载（Windows，测试版）
 
-**[⬇ 下载 cc-proxy Windows 安装包（4.3.0 测试版 3）](https://github.com/majinbuu-code/cc-proxy-download/releases/download/windows-v4.3.0-beta.3/cc-proxy-Setup-4.3.0.exe)**
+**[⬇ 下载 cc-proxy Windows 安装包（4.3.0 测试版 4）](https://github.com/majinbuu-code/cc-proxy-download/releases/download/windows-v4.3.0-beta.4/cc-proxy-Setup-4.3.0.exe)**
 
 - 需要 Windows 10 或 11（64 位），安装需要管理员权限。
 - 这是**测试版，还没有代码签名**，运行时会看到 Windows 的安全提示，见下面的 [Windows 版](#windows-版测试版) 一节。
-- 版本说明、测试清单和 SHA-256 校验值见 [版本页](https://github.com/majinbuu-code/cc-proxy-download/releases/tag/windows-v4.3.0-beta.3)。
+- 版本说明、测试清单和 SHA-256 校验值见 [版本页](https://github.com/majinbuu-code/cc-proxy-download/releases/tag/windows-v4.3.0-beta.4)。
 
 核对文件是否完好（可选），在 PowerShell 里运行：
 
@@ -119,6 +119,8 @@ cc-proxy 用两个系统扩展来接管流量，第一次打开时要你批准�
 3. 按提示 **重启一次 Clash Verge**，让它加载新的出口。
 4. 页面显示"保护中"就完成了。可以到 **环境检测** 页点 **开始检测**，确认出口 IP、DNS、时区和语言都正常。
 5. 想在关掉 cc-proxy 窗口后继续保护，到 **设置** 打开"退出 cc-proxy 后继续保护"。
+
+设置完成后，**规则** 页会多一条"Anthropic"规则：这台电脑上任何程序（包括浏览器）访问 Anthropic 都只走这个出口，出口不通就断开，不会直连。用浏览器访问 claude.ai 时，网页里的第三方服务和 WebRTC 不在保护范围内，建议用 Claude 桌面版，或关闭浏览器的"安全 DNS"。
 
 **升级和卸载**
 
