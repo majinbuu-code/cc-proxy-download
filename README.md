@@ -26,11 +26,11 @@ shasum -a 256 cc-proxy-macOS-Installer.pkg
 
 ## 下载（Windows，测试版）
 
-**[⬇ 下载 cc-proxy Windows 安装包（4.3.0 测试版 5）](https://github.com/majinbuu-code/cc-proxy-download/releases/download/windows-v4.3.0-beta.5/cc-proxy-Setup-4.3.0.exe)**
+**[⬇ 下载 cc-proxy Windows 安装包（4.3.0 测试版 6）](https://github.com/majinbuu-code/cc-proxy-download/releases/download/windows-v4.3.0-beta.6/cc-proxy-Setup-4.3.0.exe)**
 
 - 需要 Windows 10 或 11（64 位），安装需要管理员权限。
 - 这是**测试版，还没有代码签名**，运行时会看到 Windows 的安全提示，见下面的 [Windows 版](#windows-版测试版) 一节。
-- 版本说明、测试清单和 SHA-256 校验值见 [版本页](https://github.com/majinbuu-code/cc-proxy-download/releases/tag/windows-v4.3.0-beta.5)。
+- 版本说明、测试清单和 SHA-256 校验值见 [版本页](https://github.com/majinbuu-code/cc-proxy-download/releases/tag/windows-v4.3.0-beta.6)。
 
 核对文件是否完好（可选），在 PowerShell 里运行：
 
