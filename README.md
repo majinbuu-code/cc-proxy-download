@@ -4,15 +4,15 @@
 
 cc-proxy 让你选定的一个程序只能通过代理上网：它的连接、DNS 查询和通话都从同一个出口出去；出口不通时它直接断网，不会改用你自己的网络。
 
-这里只放编译好的安装包，供试用。
+这里只放编译好的安装包。
 
 ## 下载（macOS）
 
-**[⬇ 下载 cc-proxy macOS 安装包](https://github.com/majinbuu-code/cc-proxy-download/releases/latest/download/cc-proxy-macOS-Installer.pkg)**
+**[⬇ 下载 cc-proxy macOS 安装包（4.1.3 正式版）](https://github.com/majinbuu-code/cc-proxy-download/releases/download/macos-v4.1.3/cc-proxy-macOS-Installer.pkg)**
 
 - 需要 macOS 13 或更新，Apple 芯片和 Intel 都能装。
 - 安装包已用 Developer ID 签名，并通过了 Apple 公证（notarization）。
-- 版本说明和 SHA-256 校验值见 [最新版本页](https://github.com/majinbuu-code/cc-proxy-download/releases/latest)。
+- 版本说明和 SHA-256 校验值见 [版本页](https://github.com/majinbuu-code/cc-proxy-download/releases/tag/macos-v4.1.3)。
 - 在中国大陆不开代理时，从 GitHub 下载可能很慢或者中断，可以开着代理下载，或者请发给你链接的人直接发文件给你。
 
 核对文件是否完好（可选）：
