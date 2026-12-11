@@ -26,16 +26,16 @@ shasum -a 256 cc-proxy-macOS-Installer.pkg
 
 ## 下载（Windows）
 
-**[⬇ 下载 cc-proxy Windows 安装包（4.3.0 正式版）](https://github.com/majinbuu-code/cc-proxy-download/releases/download/windows-v4.3.0/cc-proxy-Setup-4.3.0.exe)**
+**[⬇ 下载 cc-proxy Windows 安装包（4.3.1 正式版）](https://github.com/majinbuu-code/cc-proxy-download/releases/download/windows-v4.3.1/cc-proxy-Setup-4.3.1.exe)**
 
 - 需要 Windows 10 或 11（64 位），安装需要管理员权限。
 - 安装包**还没有代码签名**，运行时会看到 Windows 的安全提示，见下面的 [Windows 版](#windows-版) 一节。
-- 版本说明、自检清单和 SHA-256 校验值见 [版本页](https://github.com/majinbuu-code/cc-proxy-download/releases/tag/windows-v4.3.0)。
+- 版本说明、自检清单和 SHA-256 校验值见 [版本页](https://github.com/majinbuu-code/cc-proxy-download/releases/tag/windows-v4.3.1)。
 
 核对文件是否完好（可选），在 PowerShell 里运行：
 
 ```powershell
-Get-FileHash "$env:USERPROFILE\Downloads\cc-proxy-Setup-4.3.0.exe" -Algorithm SHA256
+Get-FileHash "$env:USERPROFILE\Downloads\cc-proxy-Setup-4.3.1.exe" -Algorithm SHA256
 ```
 
 ---
@@ -107,7 +107,7 @@ cc-proxy 用两个系统扩展来接管流量，第一次打开时要你批准�
 
 **安装**
 
-1. 双击 `cc-proxy-Setup-4.3.0.exe`。
+1. 双击 `cc-proxy-Setup-4.3.1.exe`。
 2. 因为还没有代码签名，Windows 会提示"Windows 已保护你的电脑"：点 **更多信息** → **仍要运行**。
 3. 在"用户帐户控制"里点 **是**，按提示完成安装。
 4. 杀毒软件可能对 cc-proxy 用来接管流量的网络驱动（WinDivert）报警，需要允许，否则无法保护程序。
