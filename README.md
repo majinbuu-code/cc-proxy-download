@@ -8,11 +8,11 @@ cc-proxy 让你选定的一个程序只能通过代理上网：它的连接、DN
 
 ## 下载（macOS）
 
-**[⬇ 下载 cc-proxy macOS 安装包（4.1.3 正式版）](https://github.com/majinbuu-code/cc-proxy-download/releases/download/macos-v4.1.3/cc-proxy-macOS-Installer.pkg)**
+**[⬇ 下载 cc-proxy macOS 安装包（4.1.4 正式版）](https://github.com/majinbuu-code/cc-proxy-download/releases/download/macos-v4.1.4/cc-proxy-macOS-Installer.pkg)**
 
 - 需要 macOS 13 或更新，Apple 芯片和 Intel 都能装。
 - 安装包已用 Developer ID 签名，并通过了 Apple 公证（notarization）。
-- 版本说明和 SHA-256 校验值见 [版本页](https://github.com/majinbuu-code/cc-proxy-download/releases/tag/macos-v4.1.3)。
+- 版本说明和 SHA-256 校验值见 [版本页](https://github.com/majinbuu-code/cc-proxy-download/releases/tag/macos-v4.1.4)。
 - 在中国大陆不开代理时，从 GitHub 下载可能很慢或者中断，可以开着代理下载，或者请发给你链接的人直接发文件给你。
 
 核对文件是否完好（可选）：
@@ -71,7 +71,7 @@ cc-proxy 用两个系统扩展来接管流量，第一次打开时要你批准�
 
 ## 5. 开始使用
 
-1. 在 **保护** 页点 **保护一个程序**。
+1. 在 **保护** 页点 **开始设置…**。
 2. 选择要保护的程序，再选择出口：**保持当前出口**，或者 **换一个节点**（可以从订阅里选，也可以直接粘贴 `vless://`、`vmess://`、`trojan://`、`ss://`、`hysteria2://` 链接）。
 3. 按提示 **重启一次 Clash Verge**，让它加载新的出口。cc-proxy 会自己检测到 Clash Verge 恢复，并检查出口。
 4. 页面显示"保护中"就完成了。可以到 **环境检测** 页点 **开始检测**，确认出口 IP、DNS、时区和语言都正常。
@@ -83,7 +83,7 @@ cc-proxy 用两个系统扩展来接管流量，第一次打开时要你批准�
 
 ## 6. 升级
 
-直接安装新的 `.pkg` 即可，原来的设置会保留。如果系统再次提示批准扩展，按第 4 步操作。
+先完全退出受保护的程序（⌘Q）和 cc-proxy，再安装新的 `.pkg`，原来的设置会保留。如果系统再次提示批准扩展，按第 4 步操作。装好后建议重启一次 Mac，清理旧版本的系统扩展。
 
 ## 7. 卸载
 
